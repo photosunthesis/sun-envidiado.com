@@ -23,15 +23,15 @@
     "bearblog": "tsx scripts/bearblog-export.ts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.7",
-    "@astrojs/mdx": "^8.1.5",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.11",
+    "astro": "^7.4.14",
     "astro-seo": "^1.2.0",
-    "jose": "^6.2.17",
-    "resend": "^6.38.0",
+    "jose": "^6.2.19",
+    "resend": "^6.41.0",
     "tailwindcss": "^4.3.5",
     "thumbhash": "^0.1.1"
   },
@@ -40,17 +40,17 @@
     "@eslint/js": "^10.0.1",
     "astro-eslint-parser": "^3.2.0",
     "dotenv": "^17.4.2",
-    "eslint": "^10.14.0",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "fast-glob": "^3.3.3",
-    "prettier": "^3.10.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
-    "wrangler": "^4.160.1"
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "^4.170.0"
   }
 }
