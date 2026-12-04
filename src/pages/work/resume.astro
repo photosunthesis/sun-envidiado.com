@@ -44,7 +44,7 @@ const identity = {
 
 const summary: ResumeSection = {
   label: "Summary",
-  intro: `Senior software engineer with <span data-yoe>${years}</span>+ years of experience building web, backend, and mobile apps across fintech, healthcare, and logistics. I’ve worked on Flutter banking apps used by millions of people and written the native Swift and Kotlin code behind their biometric security checks. I’ve also run architecture and code review for a four-person team, set the architecture an iOS app was rebuilt on, and cut a three-day release process down to a one-hour merge. At DAI Post, I maintain a 26-year-old C#/.NET logistics system that handles thousands of shipments a week and lead the design of the company’s new web and mobile apps. I focus on end-to-end ownership of applications, from architecture through release.`,
+  intro: `Senior software engineer with <span data-yoe>${years}</span>+ years of experience building mobile, web, and backend applications across fintech, healthcare, and logistics. Strongest in Flutter, Swift/SwiftUI, native iOS/Android bridging, and end-to-end delivery from architecture through CI/CD, with production backend experience in C#/.NET, SQL, and Laravel.`,
 };
 
 const experience: ResumeSection = {
@@ -55,27 +55,23 @@ const experience: ResumeSection = {
       org: "DAI Post · Makati City, Philippines",
       date: "October 2026 - Present",
       intro:
-        "Develop and maintain the company's main logistics application, a C#/.NET system in production for 26 years that handles thousands of shipments a week, with much of its business logic in SQL queries and stored procedures. Work across the application code and database to support ongoing changes to the software used in logistics operations.",
+        "Maintain the company's core C#/.NET logistics platform (26 years in production, thousands of shipments a week) and lead development of its customer-facing websites and web apps.",
       bullets: [
         {
-          label: "Web & Mobile App Lead",
-          text: "Lead the design and development of the company's new web and mobile apps.",
+          label: "Web App Lead",
+          text: "Own the company's Next.js and headless CMS websites and web applications, including parcel tracking, and lead planning for their upcoming rework.",
         },
         {
-          label: "Legacy Application Development",
-          text: "Build features and resolve issues within the existing C#/.NET codebase, versioned with Subversion (SVN), tracing how the application and database interact before making changes.",
+          label: "SQL & Query Optimization",
+          text: "Maintain SQL queries and stored procedures backing logistics workflows, including refactoring slow queries that called scalar UDFs per record to compute values once into declared variables.",
         },
         {
-          label: "SQL & Stored Procedures",
-          text: "Write and maintain SQL queries and stored procedures that support application workflows, working with database-side business logic alongside the .NET code that calls it.",
-        },
-        {
-          label: "Production Support",
-          text: "Investigate application errors and data issues with operations staff, and run the queries and data fixes that keep logistics operations moving.",
+          label: "Legacy .NET & Production Support",
+          text: "Build features and resolve production application and data issues in the C#/.NET (SVN) codebase alongside operations staff, tracing application and database interactions before shipping changes.",
         },
         {
           label: "Agentic Workflows & Automation",
-          text: "Run agentic workflows in GitHub Copilot CLI, wired to internal tools via MCP, to automate development, debugging, and recurring support work.",
+          text: "Connected GitHub Copilot CLI to internal tools via MCP to automate support-ticket requirements research, implementation planning, and development workflows.",
         },
       ],
     },
@@ -84,19 +80,15 @@ const experience: ResumeSection = {
       org: "MCS Inc. · Makati City, Philippines",
       date: "March 2026 - October 2026",
       intro:
-        "Owned the iOS codebase for a health coaching app and led its technical direction within the iOS team, setting the architecture the app was rebuilt on. The work was Swift and SwiftUI across LLM-backed product features, activity tracking, and release automation, alongside the re-architecture itself.",
+        "Owned the Swift/SwiftUI iOS codebase and technical direction for a health coaching app on a three-person iOS team.",
       bullets: [
         {
-          label: "Architectural Direction",
-          text: "Set the architectural standards and review practices the iOS team built against.",
-        },
-        {
-          label: "Refactoring & Re-architecture",
-          text: "Re-architected the app into four reusable SwiftUI modules with Swift Package Manager so code could be shared across products.",
+          label: "Architecture & Re-architecture",
+          text: "Set architectural standards and PR review practices across the iOS team, and re-architected the app into four reusable SwiftUI modules with Swift Package Manager for cross-product sharing.",
         },
         {
           label: "LLM Product Features",
-          text: "Integrated a large language model (LLM) into the app for context-aware guidance and real-time in-app support, built and reviewed through agentic workflows with Claude Code.",
+          text: "Integrated a large language model (LLM) for real-time in-app guidance with streaming responses and custom SwiftUI widgets rendered dynamically from user input.",
         },
         {
           label: "Run & Walk Tracking",
@@ -120,12 +112,8 @@ const experience: ResumeSection = {
           text: "Implemented biometric face liveness detection and fraud mitigation by writing custom Flutter plugins in Swift and Kotlin over the platform-specific native SDKs, bridged through Method Channels, to support regulatory compliance.",
         },
         {
-          label: "In-App AI Support",
-          text: "Built the in-app AI support end to end, from evaluating providers through prompt and response handling, so users could get real-time help inside financial workflows, with OpenAI and other LLM providers in production.",
-        },
-        {
-          label: "CI/CD Pipelines",
-          text: "Built and maintained the GitHub Actions pipelines that built and shipped the apps.",
+          label: "CI/CD & Automated Testing",
+          text: "Built and maintained GitHub Actions pipelines for the Flutter apps to run automated checks and Maestro E2E integration tests on PRs, deploy to Firebase on QA merges, and release to app stores on main merges.",
         },
         {
           label: "Shared Codebase Consolidation",
@@ -150,11 +138,11 @@ const experience: ResumeSection = {
         },
         {
           label: "CI/CD Pipelines",
-          text: "Built and maintained the GitHub Actions pipelines for the client mobile projects.",
+          text: "Built and maintained GitHub Actions pipelines for client Flutter projects covering PR test checks, Firebase QA releases, and production store releases on main merges.",
         },
         {
           label: "Full-Stack Contribution",
-          text: "Contributed to the Laravel and PHP backend services alongside the mobile work.",
+          text: "Supported and maintained the Laravel and PHP back-office services behind a peer-to-peer parking marketplace.",
         },
         {
           label: "Concurrent Client Delivery",
@@ -167,7 +155,7 @@ const experience: ResumeSection = {
       org: "CRAFT-TEC Inc. · Cebu City, Philippines",
       date: "March 2021 - August 2022",
       intro:
-        "Led the full stack on a four-person team of two Flutter and two backend developers, and owned most of what shipped: the majority of the Flutter codebase, the PHP and Laravel services behind the apps, and the CI/CD, release, and deployment work for both.",
+        "Technical lead across mobile and backend on a four-person team (two Flutter, two backend), owning most of the Flutter codebase, Laravel services, and releases.",
       bullets: [
         {
           label: "Flutter Architecture & Ownership",
@@ -228,6 +216,7 @@ const skills: ResumeSection = {
         "JavaScript",
         "TypeScript",
         "React",
+        "Next.js",
         "TanStack",
         "Vue.js",
         "jQuery",
@@ -249,7 +238,6 @@ const skills: ResumeSection = {
         "Cloudflare (Workers, R2, Hyperdrive)",
         "Firebase (Auth, Firestore, Cloud Functions)",
         "Docker",
-        "OrbStack",
       ],
     },
     {
@@ -261,8 +249,6 @@ const skills: ResumeSection = {
         "Fastlane",
         "Git",
         "Subversion (SVN)",
-        "Xcode",
-        "Android Studio",
       ],
     },
     {
@@ -273,7 +259,7 @@ const skills: ResumeSection = {
         "Feature-Driven Architecture",
         "Domain-Driven Design",
         "SOLID Principles",
-        "Testing (Unit, Golden, E2E)",
+        "Testing (Unit, Golden, E2E, Maestro)",
       ],
     },
   ],
@@ -293,8 +279,6 @@ const education: ResumeSection = {
 
 const projects: ResumeSection = {
   label: "Software projects",
-  intro:
-    "Much of my client and employer work is covered under NDA. The personal projects below are things I build for fun because I enjoy making software, and they offer a public look at the technical skills and engineering practices I bring to my professional work.",
   entries: [
     {
       title:
