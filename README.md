@@ -44,6 +44,30 @@ src/
 scripts/         # newsletter, résumé PDF, email previews, image optimization, Bear Blog export
 ```
 
+### Local configuration 🔐
+
+Copy the example files before running scripts or deploying:
+
+```sh
+cp .env.example .env
+cp .secrets.example .secrets
+ln -s .secrets .dev.vars
+```
+
+`.env` contains build-time configuration. These values are never uploaded to the Worker:
+
+- `PUBLIC_SITE_URL` — the canonical public site URL
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account used by résumé PDF rendering
+- `CLOUDFLARE_BROWSER_RENDERING_TOKEN` — Cloudflare API token with Browser Rendering edit access
+
+`.secrets` contains Worker runtime secrets. `pnpm deploy` uploads every entry with `cf deploy --secrets-file .secrets`, so only add values the Worker needs:
+
+- `RESEND_API_KEY` — Resend API credential
+- `JWT_SECRET` — subscription confirmation signing secret
+- `BLOG_SEGMENT_ID` — Resend segment for newsletter subscribers
+
+`.dev.vars` links to `.secrets` so `pnpm dev` gets the same Worker secrets locally. The newsletter script reads both `.env` and `.secrets`. `.env`, `.secrets`, and `.dev.vars` are ignored by Git.
+
 ### License 🪪
 
 This project is licensed under the [MIT License](LICENSE). Feel free to use this as inspiration for your own projects.

@@ -11,6 +11,7 @@ export default defineConfig({
       JWT_SECRET: bindings.secret(),
       BLOG_SEGMENT_ID: bindings.secret(),
       PUBLIC_SITE_URL: bindings.text("https://sun-envidiado.com"),
+      SESSION: bindings.kv({ id: "eb1ef060c0744a499791c75f6f483537" }),
     },
     observability: {
       enabled: false,

@@ -1,9 +1,12 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import fs from "fs/promises";
 import path from "path";
 import { Resend } from "resend";
 import { fileURLToPath } from "url";
 import { newPostEmail } from "../src/emails/new-post";
+
+dotenv.config({ path: ".env" });
+dotenv.config({ path: ".secrets", override: false });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
