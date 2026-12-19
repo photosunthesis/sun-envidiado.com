@@ -45,50 +45,48 @@ const box =
   "background-size:cover;background-position:center;background-color:var(--color-vim-code);";
 ---
 
-{
-  meta && thumbhash ? (
-    <span
-      data-lqip
-      class="mx-auto block"
-      style={`background-image:url('${thumbhash}');${box}`}
-    >
-      <Picture
-        src={meta}
-        alt={alt}
-        formats={["avif", "webp"]}
-        fallbackFormat="jpg"
-        widths={[400, 800, 1200]}
-        sizes="(min-width: 768px) 720px, 100vw"
-        loading={loading}
-        class={imgClass}
-        {...rest}
-      />
-    </span>
-  ) : meta ? (
-    <span data-lqip class="mx-auto block" style={box}>
-      <img
-        src={meta.src}
-        width={meta.width}
-        height={meta.height}
-        alt={alt}
-        loading={loading}
-        class={imgClass}
-        {...rest}
-      />
-    </span>
-  ) : (
-    <span
-      data-lqip
-      class="mx-auto block"
-      style="background-color:var(--color-vim-code);"
-    >
-      <img
-        src={src as string}
-        alt={alt}
-        loading={loading}
-        class={imgClass}
-        {...rest}
-      />
-    </span>
-  )
-}
+{meta && thumbhash ? (
+  <span
+    data-lqip
+    class="mx-auto block"
+    style={`background-image:url('${thumbhash}');${box}`}
+  >
+    <Picture
+      src={meta}
+      alt={alt}
+      formats={["avif", "webp"]}
+      fallbackFormat="jpg"
+      widths={[400, 800, 1200]}
+      sizes="(min-width: 768px) 720px, 100vw"
+      loading={loading}
+      class={imgClass}
+      {...rest}
+    />
+  </span>
+) : meta ? (
+  <span data-lqip class="mx-auto block" style={box}>
+    <img
+      src={meta.src}
+      width={meta.width}
+      height={meta.height}
+      alt={alt}
+      loading={loading}
+      class={imgClass}
+      {...rest}
+    />
+  </span>
+) : (
+  <span
+    data-lqip
+    class="mx-auto block"
+    style="background-color:var(--color-vim-code);"
+  >
+    <img
+      src={src as string}
+      alt={alt}
+      loading={loading}
+      class={imgClass}
+      {...rest}
+    />
+  </span>
+)}

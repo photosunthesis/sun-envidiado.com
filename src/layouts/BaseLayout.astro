@@ -104,19 +104,19 @@ const isProd = import.meta.env.PROD;
 
     <slot name="head" />
 
-    {
-      isProd && (
-        <script
-          is:inline
-          defer
-          src="https://umami.sun-envidiado.com/script.js"
-          data-website-id="bbd2687f-9a6a-4aa4-8813-f5f431278ef6"
-        />
-      )
-    }
+    {isProd && (
+      <script
+        is:inline
+        defer
+        src="https://umami.sun-envidiado.com/script.js"
+        data-website-id="bbd2687f-9a6a-4aa4-8813-f5f431278ef6"
+      />
+    )}
   </head>
   <body class={bodyClass}>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">
+      Skip to content
+    </a>
     <div class={wrapperClass}>
       <main
         id="main"
@@ -128,18 +128,15 @@ const isProd = import.meta.env.PROD;
         <div
           aria-hidden="true"
           class="tilde-bg pointer-events-none absolute inset-y-0 left-2 hidden w-6 select-none md:block"
-        >
-        </div>
+        ></div>
 
         <div class:list={["flex flex-1 px-8 md:pr-8 md:pl-12", mainAlign]}>
           <div class={contentWrap}>
-            {
-              renderBack && (
-                <div class="mb-[1lh]">
-                  <BackButton />
-                </div>
-              )
-            }
+            {renderBack && (
+              <div class="mb-[1lh]">
+                <BackButton />
+              </div>
+            )}
             <slot />
           </div>
         </div>

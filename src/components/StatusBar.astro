@@ -22,15 +22,17 @@ const formattedWords = hasStats ? wordCount.toLocaleString("en-US") : "";
   aria-hidden="true"
 >
   <span class="min-w-0 truncate">{statusPath}</span>
-  <span id="status-mode" class="ml-auto hidden md:inline">-- NORMAL --</span>
-  {
-    hasStats && (
-      <span class="hidden md:inline">
-        {formattedWords}w · {readingMinutes} min
-      </span>
-    )
-  }
-  <span id="status-pos" class="ml-auto md:ml-0">All</span>
+  <span id="status-mode" class="ml-auto hidden md:inline">
+    -- NORMAL --
+  </span>
+  {hasStats && (
+    <span class="hidden md:inline">
+      {formattedWords}w · {readingMinutes} min
+    </span>
+  )}
+  <span id="status-pos" class="ml-auto md:ml-0">
+    All
+  </span>
 </footer>
 
 <script is:inline>

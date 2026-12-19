@@ -9,6 +9,7 @@ export default [
       ".astro/**",
       "node_modules/**",
       ".wrangler/**",
+      ".cloudflare/**",
       "scripts/**",
       "worker-configuration.d.ts",
       "pnpm-lock.yaml",

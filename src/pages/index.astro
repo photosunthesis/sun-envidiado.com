@@ -36,20 +36,16 @@ const navItems = [
     </p>
 
     <nav class="mt-[1lh]" aria-label="Site sections">
-      <ul
-        class="mx-auto w-fit space-y-1 font-mono whitespace-nowrap min-[375px]:grid min-[375px]:grid-cols-[auto_auto_auto] min-[375px]:space-y-0 min-[375px]:gap-x-[clamp(0.75ch,1vw,2.5ch)]"
-      >
-        {
-          navItems.map((item) => (
-            <li class="min-[375px]:contents">
-              <span>{`Go to `}</span>
-              <a class="link" href={item.href}>
-                {item.label}
-              </a>
-              <span>{` ${item.desc}`}</span>
-            </li>
-          ))
-        }
+      <ul class="mx-auto w-fit space-y-1 font-mono whitespace-nowrap min-[375px]:grid min-[375px]:grid-cols-[auto_auto_auto] min-[375px]:space-y-0 min-[375px]:gap-x-[clamp(0.75ch,1vw,2.5ch)]">
+        {navItems.map((item) => (
+          <li class="min-[375px]:contents">
+            <span>{`Go to `}</span>
+            <a class="link" href={item.href}>
+              {item.label}
+            </a>
+            <span>{` ${item.desc}`}</span>
+          </li>
+        ))}
       </ul>
     </nav>
   </article>

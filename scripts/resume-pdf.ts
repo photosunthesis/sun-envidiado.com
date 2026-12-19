@@ -2,7 +2,7 @@ import "dotenv/config";
 import fs from "fs/promises";
 import path from "path";
 
-const CLIENT_DIR = "dist/client";
+const CLIENT_DIR = ".cloudflare/output/v1/workers/default/assets";
 const PAGE = path.join(CLIENT_DIR, "work/resume.html");
 const OUT = path.join(CLIENT_DIR, "resume.pdf");
 const DEV_OUT = path.join("public", "resume.pdf");

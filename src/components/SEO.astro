@@ -128,12 +128,10 @@ const ld = schemas ?? [WEBSITE_SCHEMA, PERSON_SCHEMA];
   }}
 />
 
-{
-  ld.map((schema) => (
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(schema)}
-    />
-  ))
-}
+{ld.map((schema) => (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(schema)}
+  />
+))}

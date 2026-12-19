@@ -129,47 +129,43 @@ const formatDate = (d: Date) =>
   readingMinutes={readingMinutes}
   jsonLd={[WEBSITE_SCHEMA, PERSON_SCHEMA, blogPostingSchema]}
 >
-  {
-    coverPreloadSrcset && (
-      <Fragment slot="head">
-        <link
-          rel="preload"
-          as="image"
-          type="image/avif"
-          imagesrcset={coverPreloadSrcset}
-          imagesizes={COVER_SIZES}
-          fetchpriority="high"
-        />
-      </Fragment>
-    )
-  }
+  {coverPreloadSrcset && (
+    <Fragment slot="head">
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imagesrcset={coverPreloadSrcset}
+        imagesizes={COVER_SIZES}
+        fetchpriority="high"
+      />
+    </Fragment>
+  )}
 
   <article aria-labelledby="post-title">
-    {
-      coverImage && (
-        <span
-          data-lqip
-          class="mb-[1lh] block overflow-hidden rounded"
-          style={
-            coverPlaceholder
-              ? `background-image: url('${coverPlaceholder}'); background-size: cover; background-position: center; background-color: var(--color-vim-code);`
-              : `background-color: var(--color-vim-code);`
-          }
-        >
-          <Picture
-            class="block h-auto w-full opacity-0 transition-opacity duration-500 ease-out motion-reduce:transition-none"
-            src={coverImage}
-            formats={["avif", "webp"]}
-            fallbackFormat="jpg"
-            widths={COVER_WIDTHS}
-            sizes={COVER_SIZES}
-            loading="eager"
-            fetchpriority="high"
-            alt={coverAlt!}
-          />
-        </span>
-      )
-    }
+    {coverImage && (
+      <span
+        data-lqip
+        class="mb-[1lh] block overflow-hidden rounded"
+        style={
+          coverPlaceholder
+            ? `background-image: url('${coverPlaceholder}'); background-size: cover; background-position: center; background-color: var(--color-vim-code);`
+            : `background-color: var(--color-vim-code);`
+        }
+      >
+        <Picture
+          class="block h-auto w-full opacity-0 transition-opacity duration-500 ease-out motion-reduce:transition-none"
+          src={coverImage}
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          widths={COVER_WIDTHS}
+          sizes={COVER_SIZES}
+          loading="eager"
+          fetchpriority="high"
+          alt={coverAlt!}
+        />
+      </span>
+    )}
     <header class="mb-[1lh]">
       <h1
         id="post-title"
@@ -179,14 +175,12 @@ const formatDate = (d: Date) =>
       </h1>
       <p class="text-vim-dim m-0">
         <time datetime={pubISO}>{formatDate(pubDate)}</time>
-        {
-          updatedDate && (
-            <span>
-              {" · Updated "}
-              <time datetime={updISO}>{formatDate(updatedDate)}</time>
-            </span>
-          )
-        }
+        {updatedDate && (
+          <span>
+            {" · Updated "}
+            <time datetime={updISO}>{formatDate(updatedDate)}</time>
+          </span>
+        )}
       </p>
     </header>
 

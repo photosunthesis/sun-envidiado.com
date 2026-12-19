@@ -68,23 +68,19 @@ const blogSchema = {
 >
   <h1 class="sr-only">Blog</h1>
 
-  {
-    years.map((year) => (
-      <section class="mt-2 mb-[1lh]">
-        <h2 class="text-vim-dim mb-[0.5lh] text-base md:text-lg">{year}</h2>
-        <ul class="space-y-[0.5lh]">
-          {grouped[year].map((post) => (
-            <li class="flex gap-[2ch]">
-              <span class="text-vim-dim shrink-0">
-                {monthDay(post.pubDate)}
-              </span>
-              <a class="link" href={post.url} rel="bookmark">
-                {post.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  {years.map((year) => (
+    <section class="mt-2 mb-[1lh]">
+      <h2 class="text-vim-dim mb-[0.5lh] text-base md:text-lg">{year}</h2>
+      <ul class="space-y-[0.5lh]">
+        {grouped[year].map((post) => (
+          <li class="flex gap-[2ch]">
+            <span class="text-vim-dim shrink-0">{monthDay(post.pubDate)}</span>
+            <a class="link" href={post.url} rel="bookmark">
+              {post.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </BaseLayout>

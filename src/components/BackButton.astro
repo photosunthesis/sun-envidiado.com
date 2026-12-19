@@ -6,7 +6,10 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<a href="/" data-back class:list={["action", className]}> [BACK] </a>
+<a href="/" data-back class:list={["action", className]}>
+  {" "}
+  [BACK]{" "}
+</a>
 
 <script>
   document.querySelectorAll("a[data-back]").forEach((el) => {

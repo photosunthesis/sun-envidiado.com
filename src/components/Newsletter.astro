@@ -11,11 +11,17 @@ const { hasDivider = false, class: className } = Astro.props;
 <section class:list={["w-full", className]}>
   <p class="mb-[0.75lh]">
     Subscribe to get an email when I publish a new post. No spam. I promise! Or
-    use <a class="link" href="/rss.xml">RSS</a>.
+    use{" "}
+    <a class="link" href="/rss.xml">
+      RSS
+    </a>
+    .
   </p>
 
   <form id="newsletter-form" class="flex flex-wrap items-center gap-[1ch]">
-    <label for="newsletter-email" class="sr-only">Email address</label>
+    <label for="newsletter-email" class="sr-only">
+      Email address
+    </label>
     <input
       type="email"
       id="newsletter-email"
@@ -31,8 +37,11 @@ const { hasDivider = false, class: className } = Astro.props;
       Subscribe
     </button>
   </form>
-  <p id="newsletter-message" class="mt-[0.25lh] min-h-lh" aria-live="polite">
-  </p>
+  <p
+    id="newsletter-message"
+    class="mt-[0.25lh] min-h-lh"
+    aria-live="polite"
+  ></p>
 </section>
 
 <script>
