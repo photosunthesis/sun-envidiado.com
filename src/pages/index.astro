@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { PERSON_SCHEMA, WEBSITE_SCHEMA } from "../utils/seo";
 
 const navItems = [
-  { href: "/about", label: ":about", desc: "to learn more about me." },
+  { href: "/about", label: ":about", desc: "to know about me." },
   { href: "/blog", label: ":blog", desc: "to read my posts." },
   { href: "/contact", label: ":contact", desc: "to get in touch." },
 ];
@@ -15,7 +15,7 @@ const navItems = [
   description="I'm Sun Envidiado, a software engineer , pro-gamer, and karaoke menace. Welcome to my website."
   jsonLd={[WEBSITE_SCHEMA, PERSON_SCHEMA]}
 >
-  <article class="w-full max-w-[48ch] leading-relaxed">
+  <article class="w-full max-w-[42ch] leading-relaxed">
     <SunLogo
       aria-hidden="true"
       width={48}
@@ -26,8 +26,8 @@ const navItems = [
     <h1 class="text-vim-link text-center font-semibold">I'm Sun Envidiado.</h1>
 
     <p class="mt-[1lh] text-center min-[375px]:[text-align-last:center]">
-      I write code, play video games, and sing karaoke, all with varying degrees
-      of competence.
+      I write code, play games, and sing karaoke, all at a very questionable
+      level.
     </p>
 
     <p class="mt-[1lh] text-center min-[375px]:[text-align-last:center]">
