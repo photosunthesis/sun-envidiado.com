@@ -96,7 +96,7 @@ export default defineConfig({
       // the robots meta, so they have to be listed here by name.
       filter: (page) =>
         !page.endsWith("/blog-subscription-success") &&
-        !page.endsWith("/work/resume"),
+        !page.endsWith("/resume"),
       async serialize(item) {
         const pathname = new URL(item.url).pathname.replace(/\/$/, "");
         const dates = (await getBlogPostDates())[pathname];

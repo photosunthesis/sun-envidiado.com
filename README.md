@@ -2,15 +2,14 @@
   <img src="public/android-chrome-512x512.png" alt="Site Icon" width="120">
 </div>
 
-A small personal site built with Astro and inspired by vim and terminal interfaces, with about, blog (RSS and email newsletter), work, and contact pages. Live at [sun-envidiado.com](https://sun-envidiado.com).
+A small personal site built with Astro and inspired by vim and terminal interfaces, with about, blog (RSS and email newsletter), and contact pages. Live at [sun-envidiado.com](https://sun-envidiado.com).
 
 ---
 
 ### What's in here 📦
 
 - **Blog** — posts written in MDX, with an RSS feed and an email newsletter. Readers can subscribe with their email, confirm through a signed link, and get new posts in their inbox shortly after they go live. Images get blurry [ThumbHash](https://evanw.github.io/thumbhash/) placeholders while they load.
-- **Work** — projects I've built and a résumé. The résumé is rendered as its own page and turned into a downloadable `/resume.pdf` at build time using Cloudflare Browser Rendering.
-- **About & contact** — a bit about me and ways to reach me.
+- **About & contact** — a bit about me, my work, ways to reach me, and a résumé rendered as its own page and turned into a downloadable `/resume.pdf` at build time using Cloudflare Browser Rendering.
 - **Extras** — a sitemap, `robots.txt`, and an `llms.txt` for AI crawlers.
 
 ### How it works ⚙️

@@ -1,7 +1,7 @@
 ---
 import { Font } from "astro:assets";
-import { yearsOfExperience } from "../../utils/experience";
-import { nowrapHyphenated as nb } from "../../utils/text";
+import { yearsOfExperience } from "../utils/experience";
+import { nowrapHyphenated as nb } from "../utils/text";
 
 export const prerender = true;
 
@@ -362,22 +362,22 @@ const isProd = import.meta.env.PROD;
     <Font cssVariable="--font-aspekta" preload />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    {
-      isProd && (
-        <script
-          is:inline
-          defer
-          src="https://umami.sun-envidiado.com/script.js"
-          data-website-id="bbd2687f-9a6a-4aa4-8813-f5f431278ef6"
-        />
-      )
-    }
+    {isProd && (
+      <script
+        is:inline
+        defer
+        src="https://umami.sun-envidiado.com/script.js"
+        data-website-id="bbd2687f-9a6a-4aa4-8813-f5f431278ef6"
+      />
+    )}
   </head>
   <body>
     <!-- Table headers and footers repeat print margins while @page stays at zero. -->
     <table class="sheet" role="presentation">
       <thead>
-        <tr><td class="margin"></td></tr>
+        <tr>
+          <td class="margin"></td>
+        </tr>
       </thead>
       <tbody>
         <tr>
@@ -388,46 +388,46 @@ const isProd = import.meta.env.PROD;
                 <p class="role" set:html={nb(identity.role)} />
               </div>
               <div class="contact">
-                {identity.contact.map((line) => <p set:html={nb(line)} />)}
+                {identity.contact.map((line) => (
+                  <p set:html={nb(line)} />
+                ))}
                 <div class="profile-links">
-                  {
-                    profiles.map((profile, index) => (
-                      <Fragment>
-                        {index > 0 && (
-                          <span class="contact-separator" aria-hidden="true">
-                            {" · "}
-                          </span>
-                        )}
-                        <a
-                          href={profile.href}
-                          target="_blank"
-                          rel="noopener"
-                          aria-label={profile.label}
+                  {profiles.map((profile, index) => (
+                    <Fragment>
+                      {index > 0 && (
+                        <span class="contact-separator" aria-hidden="true">
+                          {" · "}
+                        </span>
+                      )}
+                      <a
+                        href={profile.href}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={profile.label}
+                      >
+                        <svg
+                          viewBox={profile.viewBox}
+                          fill="currentColor"
+                          aria-hidden="true"
                         >
-                          <svg
-                            viewBox={profile.viewBox}
-                            fill="currentColor"
-                            aria-hidden="true"
-                          >
-                            {profile.icon !== "website" ? (
-                              <path d={profileIconPaths[profile.icon]} />
-                            ) : (
-                              <g
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                              >
-                                <circle cx="12" cy="12" r="9" />
-                                <ellipse cx="12" cy="12" rx="4" ry="9" />
-                                <path d="M3 12h18" />
-                              </g>
-                            )}
-                          </svg>
-                          <span>{profile.text}</span>
-                        </a>
-                      </Fragment>
-                    ))
-                  }
+                          {profile.icon !== "website" ? (
+                            <path d={profileIconPaths[profile.icon]} />
+                          ) : (
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                            >
+                              <circle cx="12" cy="12" r="9" />
+                              <ellipse cx="12" cy="12" rx="4" ry="9" />
+                              <path d="M3 12h18" />
+                            </g>
+                          )}
+                        </svg>
+                        <span>{profile.text}</span>
+                      </a>
+                    </Fragment>
+                  ))}
                 </div>
               </div>
               <a
@@ -453,66 +453,64 @@ const isProd = import.meta.env.PROD;
               </a>
             </header>
 
-            {
-              sections.map((section) => (
-                <section
-                  class:list={[
-                    "section",
-                    { "no-dashes": section.dashes === false },
-                  ]}
-                >
-                  <h2 class="label">{section.label}</h2>
-                  <div class="section-body">
-                    {section.intro && (
-                      <p class="p lead" set:html={nb(section.intro)} />
-                    )}
-                    {section.entries?.map((entry) => (
-                      <article class="entry">
-                        <h3 class="title" set:html={nb(entry.title)} />
-                        {entry.org && (
-                          <p class="org" set:html={nb(entry.org)} />
-                        )}
-                        {entry.date && (
-                          <p class="date" set:html={nb(entry.date)} />
-                        )}
-                        {entry.intro && (
-                          <p class="p" set:html={nb(entry.intro)} />
-                        )}
-                        {entry.bullets && (
-                          <ul class="bullets">
-                            {entry.bullets.map((bullet) => (
-                              <li
-                                set:html={
-                                  bullet.label
-                                    ? `<b>${nb(bullet.label)}:</b> ${nb(bullet.text)}`
-                                    : nb(bullet.text)
-                                }
-                              />
-                            ))}
-                          </ul>
-                        )}
-                      </article>
-                    ))}
-                    {section.skills?.map((group) => (
-                      <p
-                        class="p lead skills"
-                        set:html={`<b>${nb(group.label)}:</b> ${nb(group.items.join(", "))}`}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))
-            }
+            {sections.map((section) => (
+              <section
+                class:list={[
+                  "section",
+                  { "no-dashes": section.dashes === false },
+                ]}
+              >
+                <h2 class="label">{section.label}</h2>
+                <div class="section-body">
+                  {section.intro && (
+                    <p class="p lead" set:html={nb(section.intro)} />
+                  )}
+                  {section.entries?.map((entry) => (
+                    <article class="entry">
+                      <h3 class="title" set:html={nb(entry.title)} />
+                      {entry.org && <p class="org" set:html={nb(entry.org)} />}
+                      {entry.date && (
+                        <p class="date" set:html={nb(entry.date)} />
+                      )}
+                      {entry.intro && (
+                        <p class="p" set:html={nb(entry.intro)} />
+                      )}
+                      {entry.bullets && (
+                        <ul class="bullets">
+                          {entry.bullets.map((bullet) => (
+                            <li
+                              set:html={
+                                bullet.label
+                                  ? `<b>${nb(bullet.label)}:</b> ${nb(bullet.text)}`
+                                  : nb(bullet.text)
+                              }
+                            />
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                  {section.skills?.map((group) => (
+                    <p
+                      class="p lead skills"
+                      set:html={`<b>${nb(group.label)}:</b> ${nb(group.items.join(", "))}`}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
           </td>
         </tr>
       </tbody>
       <tfoot>
-        <tr><td class="margin"></td></tr>
+        <tr>
+          <td class="margin"></td>
+        </tr>
       </tfoot>
     </table>
 
     <script>
-      import { yearsOfExperience } from "../../utils/experience";
+      import { yearsOfExperience } from "../utils/experience";
 
       const yoe = document.querySelector("[data-yoe]");
       if (yoe) yoe.textContent = String(yearsOfExperience());

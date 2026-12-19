@@ -47,7 +47,7 @@ export const GET: APIRoute = async (context) => {
     "",
     "## Work",
     "",
-    `Started in C#/.NET and full-stack web work, moved into mobile with Flutter, led the iOS codebase of a health coaching app in Swift, and now works on logistics software at DAI Post: maintaining a long-running C#/.NET and SQL system and leading the design of the company's new web and mobile apps. Experienced with native iOS (Swift, SwiftUI, UIKit, Xcode), Android (Kotlin, Android Studio), Flutter, PHP (Laravel), C# (.NET), SQL and stored procedures, JavaScript (React, TanStack, Vue), Docker, and the Firebase and Cloudflare ecosystems, with LLM features integrated into production apps and end-to-end ownership of CI/CD on GitHub Actions, Azure DevOps, and Bitbucket Pipelines. Full work page: ${siteUrl}/work`,
+    `Started in C#/.NET and full-stack web work, moved into mobile with Flutter, led the iOS codebase of a health coaching app in Swift, and now works on logistics software at DAI Post: maintaining a long-running C#/.NET and SQL system and leading the design of the company's new web and mobile apps. Experienced with native iOS (Swift, SwiftUI, UIKit, Xcode), Android (Kotlin, Android Studio), Flutter, PHP (Laravel), C# (.NET), SQL and stored procedures, JavaScript (React, TanStack, Vue), Docker, and the Firebase and Cloudflare ecosystems, with LLM features integrated into production apps and end-to-end ownership of CI/CD on GitHub Actions, Azure DevOps, and Bitbucket Pipelines. Resume: ${siteUrl}/resume`,
     "",
     "### Experience",
     "",

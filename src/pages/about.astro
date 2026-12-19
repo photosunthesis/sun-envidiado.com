@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { CAREER_START, yearsOfExperience } from "../utils/experience";
 import { PERSON_ID, PERSON_NODE } from "../utils/seo";
+
+const years = yearsOfExperience();
 
 const description =
   "A software developer from the Philippines who's into anime, karaoke, and building hacky little things.";
@@ -9,7 +12,14 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "ProfilePage", mainEntity: { "@id": PERSON_ID } },
-    PERSON_NODE,
+    {
+      ...PERSON_NODE,
+      jobTitle: "Senior Web and App Developer",
+      worksFor: {
+        "@type": "Organization",
+        name: "DAI Post",
+      },
+    },
   ],
 };
 ---
@@ -17,6 +27,8 @@ const jsonLd = {
 <BaseLayout
   title="About — Sun Envidiado"
   description={description}
+  variant="doc"
+  centerVertical
   jsonLd={jsonLd}
 >
   <article class="max-w-[70ch] space-y-[1lh] leading-relaxed">
@@ -24,6 +36,20 @@ const jsonLd = {
       My name is <span class="text-vim-link">Sun Envidiado</span>. And yes, I am
       named after <em>the Sun</em>. I'm a software developer from the
       Philippines, currently living in Metro Manila.
+    </p>
+    <p>
+      I've been building software for over{" "}
+      <time datetime={CAREER_START} id="yoe">
+        {years}
+      </time>{" "}
+      years across fintech, healthcare, and logistics, working on full-stack web
+      applications, native and cross-platform mobile apps, and the backend
+      services behind them. I'm currently a Senior Web and App Developer at DAI
+      Post. You can find the full timeline and details in{" "}
+      <a class="link" href="/resume" target="_blank" rel="noopener noreferrer">
+        my resume
+      </a>
+      .
     </p>
     <p>
       Outside of programming, you'll find me watching anime and films, playing
@@ -41,4 +67,11 @@ const jsonLd = {
       in between.
     </p>
   </article>
+
+  <script>
+    import { yearsOfExperience } from "../utils/experience";
+
+    const el = document.getElementById("yoe");
+    if (el) el.textContent = String(yearsOfExperience());
+  </script>
 </BaseLayout>
